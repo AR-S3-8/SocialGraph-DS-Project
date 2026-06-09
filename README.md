@@ -1,2 +1,2 @@
 # SocialGraph-DS-Project
-Data Structures &amp;Algorithms Final Project
+Data Structures &amp; Algorithms Final Project
