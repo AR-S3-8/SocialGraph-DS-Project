@@ -14,7 +14,16 @@ class ShortestPath:
         self.idx_to_node={}
 
     def open_data(self):
-        pass
+        with open(self.path, 'r') as f:
+            data = f.readlines()
+            for line in data:
+                u,v,w=line.strip().split()
+                temp=(u,v)
+                self.edges.append(temp)
+                self.nodes.add(u)
+                self.nodes.add(v)
+        self.nodes=sorted(self.nodes)
+        return self.edges,self.nodes
 
     def check_user(self):
         pass
