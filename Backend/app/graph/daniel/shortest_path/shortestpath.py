@@ -26,10 +26,16 @@ class ShortestPath:
         return self.edges,self.nodes
 
     def check_user(self):
-        pass
+        if self.user_a==self.user_b:
+            print('Both users are same')
+            return False
+        elif self.user_a in self.nodes and self.user_b in self.nodes:
+            return True
+        print('User a or b not found' )
+        return False
 
     def encode(self):
-        pass
+        
 
     def adjacency_matrix(self):
         pass
