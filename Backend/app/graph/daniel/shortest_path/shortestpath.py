@@ -1,4 +1,5 @@
 import numpy as np
+from collections import deque
 
 class ShortestPath:
 
@@ -48,4 +49,27 @@ class ShortestPath:
         return self.matrix
 
     def bfs(self):
-        pass
+        start=self.node_to_idx[self.user_a]
+        stop=self.node_to_idx[self.user_b]
+        visited=set()
+        queue=deque([start])
+        visited.add(start)
+        parent={start:None}
+        while queue:
+            current=queue.popleft()
+            if current==stop:
+                break
+            for neighbor in range(len(self.matrix)):
+                if self.matrix[current][neighbor]==1 and neighbor not in visited:
+                    visited.add(neighbor)
+                    parent[neighbor]=current
+                    queue.append(neighbor)
+        if stop not in parent:
+            return None
+        path=[]
+        node=stop
+        while node is not None:
+            path.append(self.idx_to_node[node])
+            node=parent[node]
+        path.reverse()
+        return path
