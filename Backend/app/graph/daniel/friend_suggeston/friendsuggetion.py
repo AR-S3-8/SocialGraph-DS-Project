@@ -12,6 +12,11 @@ class FriendSuggestion:
         self.matrix=self.sp.adjacency_matrix()
         self.user=user
         self.suggestions=set()
+    
+    def check_user(self):
+        if self.user in self.sp.nodes:
+            return True
+        return False
 
     def new_friends(self):
         user_idx=self.sp.node_to_idx[self.user]
