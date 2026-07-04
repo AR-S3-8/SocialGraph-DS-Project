@@ -1,0 +1,10 @@
+from friendsuggetion import FriendSuggestion
+
+def main():
+    user=input('Enter User name:')
+    fs=FriendSuggestion(user=user)
+    friends=fs.new_friends()
+    print(f'Suggested Friends:\n{friends}')
+
+if __name__=='__main__':
+    main()
