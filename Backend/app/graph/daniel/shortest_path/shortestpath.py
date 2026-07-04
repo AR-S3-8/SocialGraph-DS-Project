@@ -35,7 +35,10 @@ class ShortestPath:
         return False
 
     def encode(self):
-        
+        self.node_to_idx={node:idx for idx, node in enumerate(self.nodes)}
+        self.idx_to_node={idx:node for idx, node in enumerate(self.nodes)}
+        self.edges_encoded=[(self.node_to_idx[u],self.node_to_idx[v]) for u,v in self.edges]
+        return self.node_to_idx,self.idx_to_node,self.edges_encoded
 
     def adjacency_matrix(self):
         pass
