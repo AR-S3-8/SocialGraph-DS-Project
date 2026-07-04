@@ -1,7 +1,7 @@
 from friendsuggetion import FriendSuggestion
 
 def main():
-    user=input('Enter User name:')
+    user=int(input('Enter User name:'))
     fs=FriendSuggestion(user=user)
     check=fs.check_user()
     if check==False:

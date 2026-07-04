@@ -5,7 +5,7 @@ from shortest_path.shortestpath import ShortestPath
 
 class FriendSuggestion:
 
-    def __init__(self,user:str):
+    def __init__(self,user:int):
         self.sp=ShortestPath(user_a=None,user_b=None)
         self.sp.open_data()
         self.sp.encode()
