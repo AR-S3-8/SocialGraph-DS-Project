@@ -1,12 +1,14 @@
 import numpy as np
+import json
 from collections import deque
+from pathlib import Path
 
 class ShortestPath:
 
-    def __init__(self,user_a:str,user_b:str):
+    def __init__(self,user_a:int,user_b:int):
         self.user_a = user_a
         self.user_b = user_b
-        self.path='Backend/app/graph/daniel/shortest_path/data.txt'
+        self.path=Path('data1.json')
         self.edges=[]
         self.nodes=set()
         self.matrix=None
@@ -15,16 +17,17 @@ class ShortestPath:
         self.idx_to_node={}
 
     def open_data(self):
-        with open(self.path, 'r') as f:
-            data = f.readlines()
-            for line in data:
-                u,v,w=line.strip().split()
-                temp=(u,v)
-                self.edges.append(temp)
-                self.nodes.add(u)
-                self.nodes.add(v)
-        self.nodes=sorted(self.nodes)
-        return self.edges,self.nodes
+        content=self.path.read_text()
+        data=json.loads(content)
+        for key,value in data.items():
+            if key=='users':
+                for id in value.keys():
+                    self.nodes.add(int(id))
+            elif key=="friendships":
+                for user_id,friends in value.items():
+                    for friend in friends:
+                        self.edges.append((int(user_id),int(friend)))
+        return self.nodes,self.edges
 
     def check_user(self):
         if self.user_a==self.user_b:
@@ -36,8 +39,9 @@ class ShortestPath:
         return False
 
     def encode(self):
-        self.node_to_idx={node:idx for idx, node in enumerate(self.nodes)}
-        self.idx_to_node={idx:node for idx, node in enumerate(self.nodes)}
+        sorted_nodes=sorted(self.nodes)
+        self.node_to_idx={node:idx for idx, node in enumerate(sorted_nodes)}
+        self.idx_to_node={idx:node for idx, node in enumerate(sorted_nodes)}
         self.edges_encoded=[(self.node_to_idx[u],self.node_to_idx[v]) for u,v in self.edges]
         return self.node_to_idx,self.idx_to_node,self.edges_encoded
 
