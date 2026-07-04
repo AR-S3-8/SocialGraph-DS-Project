@@ -3,6 +3,9 @@ from friendsuggetion import FriendSuggestion
 def main():
     user=input('Enter User name:')
     fs=FriendSuggestion(user=user)
+    check=fs.check_user()
+    if check==False:
+        return
     friends=fs.new_friends()
     print(f'Suggested Friends:\n{friends}')
 
