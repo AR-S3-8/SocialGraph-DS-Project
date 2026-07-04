@@ -14,4 +14,10 @@ class FriendSuggestion:
         self.suggestions=set()
 
     def new_friends(self):
-        pass
+        user_idx=self.sp.node_to_idx[self.user]
+        for i in range(len(self.matrix[user_idx])):
+            if self.matrix[user_idx][i]==1:
+                for j in range(len(self.matrix[i])):
+                    if self.matrix[i][j]==1 and j!=user_idx and self.matrix[j][user_idx]==0:
+                        self.suggestions.add(self.sp.idx_to_node[j])
+        return self.suggestions
