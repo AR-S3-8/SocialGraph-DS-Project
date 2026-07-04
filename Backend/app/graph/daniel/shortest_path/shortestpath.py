@@ -41,7 +41,11 @@ class ShortestPath:
         return self.node_to_idx,self.idx_to_node,self.edges_encoded
 
     def adjacency_matrix(self):
-        pass
+        self.matrix=np.zeros((len(self.nodes),len(self.nodes)))
+        for u,v in self.edges_encoded:
+            self.matrix[u][v]=1
+            self.matrix[v][u]=1
+        return self.matrix
 
     def bfs(self):
         pass
