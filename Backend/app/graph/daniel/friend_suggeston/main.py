@@ -5,6 +5,7 @@ def main():
     fs=FriendSuggestion(user=user)
     check=fs.check_user()
     if check==False:
+        print('User not found')
         return
     friends=fs.new_friends()
     print(f'Suggested Friends:\n{friends}')
