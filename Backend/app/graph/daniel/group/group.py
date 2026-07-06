@@ -12,10 +12,31 @@ class Group:
         self.sp.encode()
         self.matrix=self.sp.adjacency_matrix()
         self.groups=[]
+        self.visited=set()
+        self.disc=[]
+        self.low=[]
+        self.parent=[]
+        self.time=0
+        self.bridge=[]
     
-    def dfs(self):
-        pass
-    
+    def dfs(self,node):
+        self.visited.add(node)
+        self.disc[node]=self.time
+        self.low[node]=self.time
+        self.time+=1
+        num_node=len(self.matrix)
+        for visited_node in range(num_node):
+            if self.matrix[node][visited_node]==0:
+                continue
+            if visited_node not in self.visited:
+                self.parent[visited_node]=node
+                self.dfs(visited_node)
+                self.low[node]=min(self.low[node],self.low[visited_node])
+                if self.low[visited_node]>self.disc[node]:
+                    self.bridge.append((node,visited_node))
+            elif visited_node!=self.parent[node]:
+                self.low[node]=min(self.low[node], self.disc[visited_node])
+
     def find_bridges(self):
         pass
 
@@ -30,11 +51,12 @@ class Group:
                 temp=set()
                 queue=deque([visit_node])
                 visited.add(visit_node)
-            while queue:
-                current=queue.popleft()
-                temp.add(self.sp.idx_to_node[neighbor])
-                for neighbor in range(num_nodes):
-                    if self.matrix[current][neighbor]==1 and neighbor not in visited:
-                        visited.add(neighbor)
-                        queue.append(neighbor)
-            self.groups.append(temp)
+                while queue:
+                    current=queue.popleft()
+                    temp.add(self.sp.idx_to_node[current])
+                    for neighbor in range(num_nodes):
+                        if self.matrix[current][neighbor]==1 and neighbor not in visited:
+                            visited.add(neighbor)
+                            queue.append(neighbor)
+                self.groups.append(temp)
+        return self.groups
