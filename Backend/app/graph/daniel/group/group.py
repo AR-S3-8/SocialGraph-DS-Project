@@ -41,7 +41,9 @@ class Group:
         pass
 
     def remove_bridges(self):
-        pass
+        for u,v in self.bridge:
+            self.matrix[u][v]=0
+            self.matrix[v][u]=0
     
     def bfs(self):
         visited=set()
