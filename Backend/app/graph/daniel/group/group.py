@@ -38,7 +38,17 @@ class Group:
                 self.low[node]=min(self.low[node], self.disc[visited_node])
 
     def find_bridges(self):
-        pass
+        num_nodes=len(self.matrix)
+        self.visited=set()
+        self.bridge=[]
+        self.time=0
+        self.disc=[-1]*num_nodes
+        self.low=[-1]*num_nodes
+        self.parent=[-1]*num_nodes
+        for node in range(num_nodes):
+            if node not in self.visited:
+                self.dfs(node)
+        return self.bridge
 
     def remove_bridges(self):
         for u,v in self.bridge:
