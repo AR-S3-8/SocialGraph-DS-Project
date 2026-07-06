@@ -71,4 +71,7 @@ class Group:
                             visited.add(neighbor)
                             queue.append(neighbor)
                 self.groups.append(temp)
-        return self.groups
+        groups_num=len(self.groups)
+        for i,group in enumerate(self.groups):
+            print(f'Group{i+1}:{group}')
+        return groups_num
