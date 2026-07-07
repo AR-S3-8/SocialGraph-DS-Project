@@ -8,7 +8,7 @@ class ShortestPath:
     def __init__(self,user_a:int,user_b:int):
         self.user_a = user_a
         self.user_b = user_b
-        self.path=Path('data1.json')
+        self.path=Path('social_graph.json')
         self.edges=[]
         self.nodes=set()
         self.matrix=None
