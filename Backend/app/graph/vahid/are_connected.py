@@ -12,3 +12,13 @@ class AreConnectedMixin:
         visited = {user_a}
         queue = deque([user_a])
         
+        while queue:
+            current = queue.popleft()
+            if current==user_b: 
+                return True
+            for neighbor in self.friendships[current]:
+                if neighbor not in visited:
+                    visited.add(neighbor)
+                    queue.append(neighbor)
+
+        return False
