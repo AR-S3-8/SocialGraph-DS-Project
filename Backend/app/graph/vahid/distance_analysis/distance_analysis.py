@@ -18,3 +18,12 @@ class DistanceAnalysisMixin:
                         visited.add(neighbor)
                         distances[neighbor]= distances[current] + 1
                         queue.append(neighbor)           
+
+            for user in self.users:
+                if user not in distances:
+                    distances[user]= None
+            
+            return distances
+        
+        else:
+            return {}
