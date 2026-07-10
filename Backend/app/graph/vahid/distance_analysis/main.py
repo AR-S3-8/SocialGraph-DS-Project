@@ -22,6 +22,9 @@ def main():
         print("The User wasn't found!")
         return
 
+    result = tg.distance_analysis(user_id)
+
+    print(result)
 
 if __name__ == "__main__":
     main()
