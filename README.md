@@ -1,4 +1,4 @@
-# Social Graph Analyzer
+# Social Graph
 
 A Data Structures & Algorithms based social network analysis system that
 models users and friendships as a graph.\
