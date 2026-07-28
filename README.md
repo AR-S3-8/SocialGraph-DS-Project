@@ -1,33 +1,109 @@
-# SocialGraph-DS-Project
-Data Structures &amp; Algorithms Final Project
-## لیست کردن دوستان یک کاربر:
+# Social Graph Analyzer
 
-## بررسی ارتباط بین دو کاربر:
+A Data Structures & Algorithms based social network analysis system that
+models users and friendships as a graph.\
+The project focuses on implementing graph algorithms to analyze and
+visualize social network relationships.
 
-## پیدا کردن کوتاه ترین مسیر بین دو کاربر:
+------------------------------------------------------------------------
 
-## پیشنهاد دوست به یک کاربر:
+## Features
 
-## لیست کردن گروه های مختلف شبکه و اقراد آن:
+-   User management (Add / Edit / Delete users)
+-   Friendship management
+-   Friend list
+-   Connection checking between users
+-   Shortest path finding
+-   Friend recommendation
+-   Mutual friends detection
+-   Community detection
+-   Network statistics
+-   User distance analysis
+-   Interactive network graph visualization
 
-## کاربرانی که بیشترین دوستان را در شبکه دارند:
+------------------------------------------------------------------------
 
-## دوستان مشترک بین دو کاربر:
+## UI Features
 
-## محاسبه اطلاعات شبکه:
+-   Dashboard for network overview
+-   Interactive graph visualization
+-   Zoom and drag support
+-   Community visualization
+-   User and relationship management interface
+-   Network statistics display
+-   Graph Playground for exploring and understanding nodes, edges, and
+    graph concepts interactively
 
-### تعداد کل کاربران:
+------------------------------------------------------------------------
 
-### تعداد کل دوستی ها:
+## Algorithms & Data Structures
 
-### میانگین روابط به ازای هر کاربر:
+-   Graph
+-   Adjacency Matrix
+-   Breadth First Search (BFS)
+-   Connected Components
+-   Bridge Detection Algorithm
+-   Shortest Path Algorithm
+-   Graph Traversal
+-   Friend Recommendation Algorithm
 
-### بزرگترین گروه دوستی شبکه:
+------------------------------------------------------------------------
 
-### کاربر با بیشترین دوست:
+## Technologies
 
-## مرتب کردن فاصله هر کاربر از تمام افراد شبکه و لیست کردن افراد:
+### Backend
 
-## ذخیره بهینه کاربران و روابط و همچنین توانایی ویرایش، افزودن و با حذف کردن کاربران:
+-   Python
+-   FastAPI
+-   Pydantic
+-   Uvicorn
+-   JSON Data Storage
 
-## Front end:
+### Frontend
+
+-   React
+-   TypeScript
+-   Vite
+-   Tailwind CSS
+-   SVG Graph Visualization
+
+------------------------------------------------------------------------
+
+## Installation & Running
+
+### Backend
+
+``` bash
+cd Backend
+pip install -r requirements.txt
+python -m uvicorn app.main:app --reload --port 8000
+```
+
+Backend URL:
+
+    http://127.0.0.1:8000
+
+------------------------------------------------------------------------
+
+### Frontend
+
+``` bash
+cd Frontend
+npm install
+```
+
+If npm installation fails because of dependency conflicts:
+
+``` bash
+npm install --legacy-peer-deps
+```
+
+Run frontend:
+
+``` bash
+npm run dev
+```
+
+Frontend URL:
+
+    http://localhost:5173
