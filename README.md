@@ -81,7 +81,7 @@ python -m uvicorn app.main:app --reload --port 8000
 
 Backend URL:
 
-    http://127.0.0.1:8000
+    http://127.0.0.1:8000 or ...
 
 ------------------------------------------------------------------------
 
@@ -106,4 +106,4 @@ npm run dev
 
 Frontend URL:
 
-    http://localhost:5173
+    http://localhost:5173 or ...
