@@ -5,6 +5,8 @@ models users and friendships as a graph.\
 The project focuses on implementing graph algorithms to analyze and
 visualize social network relationships.
 
+Note : This is a DSA course project.
+
 ------------------------------------------------------------------------
 
 ## Features
@@ -91,7 +93,7 @@ npm install
 If npm installation fails because of dependency conflicts:
 
 ``` bash
-npm install --legacy-peer-deps
+npm install --legacy-peer-deps --verbose
 ```
 
 Run frontend:
