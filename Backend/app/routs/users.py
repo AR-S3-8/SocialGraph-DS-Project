@@ -1,49 +1,178 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, status
 from typing import List
 
-from app.models import UserCreate, UserUpdate
-from app.dependencies import graph
+from app.graph.dependencies import graph
+from app.graph.models import (
+    UserCreate,
+    UserUpdate,
+    UserResponse,
+    FriendResponse,
+    UserFriendsResponse,
+    AllUsersResponse,
+    MessageResponse,
+    ErrorResponse,
+)
 
 router = APIRouter(prefix="/users", tags=["Users"])
 
-@router.get("/")
+
+def user_to_friend_response(user_id: int) -> FriendResponse:
+    user_data = graph.get_user(user_id)
+    return FriendResponse(
+        username=user_data["username"],
+        full_name=user_data["full_name"],
+    )
+
+
+@router.get("/", response_model=AllUsersResponse)
 def get_all_users():
-    return graph.get_all_users()
+    users = graph.get_all_users()
+    result = []
+    for user_id, user_data in users.items():
+        result.append(
+            FriendResponse(
+                username=user_data["username"],
+                full_name=user_data["full_name"],
+            )
+        )
+    return AllUsersResponse(users=result, total=len(result))
 
-@router.get("/{user_id}")
-def get_user(user_id: int):
-    user = graph.get_user(user_id)
-    if not user:
-        raise HTTPException(404, f"User with id {user_id} not found")
-    return {"id": user_id, **user}
 
-@router.post("/")
-def add_user(user: UserCreate):
-    if not graph.add_user(user.username, user.full_name, user.community_id):
-        raise HTTPException(400, f"User '{user.username}' already exists")
-    return {"ok": True, "message": f"User '{user.username}' added successfully"}
-
-@router.put("/{user_id}")
-def update_user(user_id: int, update: UserUpdate):
-    if not graph.edit_user(user_id, update.new_username, update.full_name, update.community_id):
-        raise HTTPException(404, f"User with id {user_id} not found or new username already exists")
-    return {"ok": True, "message": f"User {user_id} updated successfully"}
-
-@router.delete("/{user_id}")
-def delete_user(user_id: int):
-    if not graph.delete_user(user_id):
-        raise HTTPException(404, f"User with id {user_id} not found")
-    return {"ok": True, "message": f"User {user_id} deleted successfully"}
-
-@router.get("/{user_id}/friends")
-def get_friends(user_id: int):
-    if user_id not in graph.users:
-        raise HTTPException(404, f"User with id {user_id} not found")
+@router.get("/{username}", response_model=UserResponse)
+def get_user_by_username(username: str):
+    user_data = graph.get_user_by_username(username)
+    if not user_data:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"User '{username}' not found"
+        )
     
-    friends = graph.get_friends_with_details(user_id)
-    return {
-        "user_id": user_id,
-        "username": graph.users[user_id]["username"],
-        "friends": friends,
-        "count": len(friends)
-    }
+    user_id = graph.get_user_id(username)
+    return UserResponse(
+        username=user_data["username"],
+        full_name=user_data["full_name"],
+        friends_count=graph.get_friends_count(user_id),
+    )
+
+
+@router.get("/{username}/friends", response_model=UserFriendsResponse)
+def get_user_friends(username: str):
+    user_data = graph.get_user_by_username(username)
+    if not user_data:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"User '{username}' not found"
+        )
+    
+    user_id = graph.get_user_id(username)
+    friends_ids = graph.get_friends(user_id)
+    
+    friends = []
+    for friend_id in friends_ids:
+        friend_data = graph.get_user(friend_id)
+        if friend_data:
+            friends.append(
+                FriendResponse(
+                    username=friend_data["username"],
+                    full_name=friend_data["full_name"],
+                )
+            )
+    
+    return UserFriendsResponse(
+        username=username,
+        friends=friends,
+        total_friends=len(friends),
+    )
+
+
+@router.post(
+    "/",
+    response_model=UserResponse,
+    status_code=status.HTTP_201_CREATED,
+    responses={400: {"model": ErrorResponse}, 409: {"model": ErrorResponse}},
+)
+def create_user(user: UserCreate):
+    try:
+        user_id = graph.add_user(
+            username=user.username,
+            full_name=user.full_name,
+            community_id=user.community_id,
+        )
+        user_data = graph.get_user(user_id)
+        
+        return UserResponse(
+            username=user_data["username"],
+            full_name=user_data["full_name"],
+            friends_count=0,
+        )
+    except ValueError as e:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail=str(e),
+        )
+
+
+@router.put(
+    "/{username}",
+    response_model=MessageResponse,
+    responses={404: {"model": ErrorResponse}, 409: {"model": ErrorResponse}},
+)
+def update_user(username: str, user_update: UserUpdate):
+    user_data = graph.get_user_by_username(username)
+    if not user_data:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"User '{username}' not found"
+        )
+    
+    try:
+        user_id = graph.get_user_id(username)
+        success = graph.update_user(
+            user_id=user_id,
+            username=user_update.new_username,
+            full_name=user_update.full_name,
+            community_id=user_update.community_id,
+        )
+        
+        if success:
+            return MessageResponse(
+                message=f"User '{username}' updated successfully",
+                success=True,
+            )
+        else:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Failed to update user",
+            )
+    except ValueError as e:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail=str(e),
+        )
+
+
+@router.delete(
+    "/{username}",
+    response_model=MessageResponse,
+    responses={404: {"model": ErrorResponse}},
+)
+def delete_user(username: str):
+    user_data = graph.get_user_by_username(username)
+    if not user_data:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"User '{username}' not found"
+        )
+    
+    success = graph.delete_user_by_username(username)
+    
+    if success:
+        return MessageResponse(
+            message=f"User '{username}' deleted successfully",
+            success=True,
+        )
+    else:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Failed to delete user",
+        )
